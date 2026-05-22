@@ -13,7 +13,7 @@ function init(){
     else{
         window.location.href = "index.html";
     }
-    //btn Buscar
+    //Bontón de buscar
     document.querySelector('.btn-primary').addEventListener('click', buscar);
 }
 

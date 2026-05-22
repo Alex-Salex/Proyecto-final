@@ -13,7 +13,7 @@ function init(){
     else{
         window.location.href = "index.html";
     }
-    //btn "Entrar"
+    //Botón de entrar
     document.querySelector('.btn-primary').addEventListener('click', modify);
     
 }
@@ -30,20 +30,20 @@ function modify(){
 
     axios({
         method: 'put',
-        url: url + "/empleado/put/" + id, // 1. Cambiamos la ruta a /empleado/put/
+        url: url + "/empleado/put/" + id, // Primero cambiamos la ruta a /empleado/put/
         data: {
-            employee_name: name,          // 2. Usamos los nombres que espera el backend
+            employee_name: name,          // Segundo ponemos los nombres que va a usar el backend
             employee_lastname: lastname,
             employee_number: number,
             employee_mail: mail, 
             employee_password: pass,
             employee_address: address
         },
-        headers: headers.headers          // Aseguramos que el token se envíe
+        headers: headers.headers          // Para estar seguros de que el token se envie 
     }).then(function(res) {
         console.log(res);
         alert("Empleado modificado exitosamente");
-        window.location.href = "admin.html"; // Regresa al menú
+        window.location.href = "admin.html"; // Para regresar al menú
     }).catch(function(err){
         console.log(err);
         alert("Ocurrió un error al intentar modificar el empleado");    

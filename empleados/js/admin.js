@@ -1,17 +1,17 @@
 window.onload = init;
 
 function init(){
-    //btn Eliminar
+    //Botón de eliminar
     document.querySelector('.btn-secondary').addEventListener('click', function() {
         
         window.location.href = "delete.html"
     });
-    //btn Modificar
+    //Botón de modificar
     document.querySelector('.btn-primary').addEventListener('click', function() {
         
         window.location.href = "modify.html"
     });
-    //btn Obtener
+    //Botón de obtener
     document.querySelector('.btn-info').addEventListener('click', function() {
         
         window.location.href = "get.html"

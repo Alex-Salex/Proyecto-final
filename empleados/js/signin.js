@@ -23,7 +23,7 @@ function signin() {
     const pass = document.getElementById('input-password').value; 
     const address = document.getElementById('input-address').value;
 
-    console.log("Enviando datos al servidor..."); // Para ver si llega hasta aquí
+    console.log("Enviando datos al servidor..."); //Para ver si el codigo llego a este punto
 
     axios.post(url + "/empleado/register", {
         employee_name: name,
@@ -43,7 +43,7 @@ function signin() {
     });
 }
 
-// Función para el botón secundario
+// Función del botón de cancelar
 function regresar() {
     window.location.href = "admin.html";
 }

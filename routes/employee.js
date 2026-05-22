@@ -2,7 +2,7 @@ const express = require('express');
 const employee = express.Router();
 const db = require('../config/database')
 
-// Agregar (Alta)
+// Agregado de empleados
 employee.post("/register", async(req, res, next) => {
     const { employee_name, employee_lastname, employee_number, employee_mail, employee_password, employee_address } = req.body;
     
@@ -34,7 +34,7 @@ employee.post("/register", async(req, res, next) => {
     return res.status(500).json({ code: 500, message: "Campos incompletos"});
 });
 
-// Eliminar (Baja)
+// Eliminar empleados
 employee.delete("/delete/:id", (req, res, next) => {
     const id = parseInt(req.params.id);
     let empleados = db.readData('Empleados');
@@ -50,7 +50,7 @@ employee.delete("/delete/:id", (req, res, next) => {
     return res.status(404).json({ code: 404, message: "Empleado no encontrado."});
 });
 
-// Modificar (Cambio)
+// Modificar
 employee.put("/put/:id", (req, res, next) => {
     const id = parseInt(req.params.id);
     const { employee_name, employee_lastname, employee_number, employee_mail, employee_password, employee_address } = req.body;
@@ -77,13 +77,13 @@ employee.put("/put/:id", (req, res, next) => {
     return res.status(500).json({ code: 500, message: "Campos incompletos"});
 });
 
-// Obtener todos
+// Obtener todos los empleados
 employee.get("/", (req, res, next) => {
     const empleados = db.readData('Empleados');
     return res.status(200).json({ code: 1, message: empleados});
 });
 
-// Obtener por nombre (Consulta)
+// Obtener algun empleado con el nombre 
 employee.get('/:name', (req, res, next) => {
     const name = req.params.name.toLowerCase();
     const empleados = db.readData('Empleados');

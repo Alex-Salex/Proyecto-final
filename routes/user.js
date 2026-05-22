@@ -1,7 +1,7 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
 const user = express.Router();
-const db = require('../config/database'); // Ahora importa nuestras funciones de Excel
+const db = require('../config/database'); // Importación de las fucniones de excel
 
 // Autenticación (Login)
 user.post("/login", (req, res, next) => {
@@ -12,7 +12,7 @@ user.post("/login", (req, res, next) => {
         const users = db.readData('Users');
         
 // Buscamos si existe un usuario asegurándonos de convertir todo a texto 
-        // y quitar espacios en blanco accidentales (.trim())
+        // y quitar espacios en blanco accidentales
         const foundUser = users.find(u => 
             String(u.user_mail).trim() === String(user_mail).trim() && 
             String(u.user_password).trim() === String(user_password).trim()

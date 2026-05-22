@@ -13,7 +13,7 @@ function init(){
     else{
         window.location.href = "index.html";
     }
-    //Entrar
+    //Botón de entrar 
     document.querySelector('.btn-primary').addEventListener('click', borrar);
     
 }
@@ -23,14 +23,13 @@ function borrar(){
 
     axios({
         method: 'delete',
-        // Asegúrate de que esta URL coincida con lo que revisaste en el Paso 2
+        // Para aegurar que la conexión de la url coincidan
         url: url + '/empleado/delete/' + id, 
-        // El token de seguridad DEBE ir aquí adentro
         headers: headers.headers 
     }).then(function(res) {
         console.log(res);
         alert("Empleado eliminado correctamente");
-        window.location.href = "admin.html"; // Para que te regrese al menú automáticamente
+        window.location.href = "admin.html"; // Para regresar al menú 
     }).catch(function(err){
         console.log(err);
         alert("Ocurrió un error al eliminar. Revisa la consola.");
